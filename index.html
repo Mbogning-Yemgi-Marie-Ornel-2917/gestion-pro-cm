@@ -182,7 +182,12 @@
     <!-- ===================================================================== -->
     <!-- ÉCRAN DE VERROUILLAGE (APRÈS ESSAI 14 JOURS OU BLOCAGE PRÉSIDENTE)    -->
     <!-- ===================================================================== -->
-    <div id="license-lock-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <!-- ===================================================================== -->
+    <!-- PORTAIL D'AUTHENTIFICATION DE LA BASE MAÎTRE (DIRECTION EXÉCUTIVE)    -->
+    <!-- ===================================================================== -->
+    
+
+<div id="license-lock-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-md z-50 hidden items-center justify-center p-4">
         <div class="bg-[#fdfbf7] rounded-3xl max-w-lg w-full p-7 border border-rose-200 shadow-2xl text-center space-y-5 animate-fade-in">
             <div class="w-14 h-14 rounded-2xl bg-rose-100 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto text-2xl">
                 <i class="fa-solid fa-lock"></i>
@@ -221,55 +226,8 @@
                     </button>
                 </div>
                 <div class="flex justify-end pt-1">
-                    <button id="overlay-admin-btn" type="button" onclick="document.getElementById('license-lock-overlay').classList.add('hidden'); openModule('securite');" class="text-[11px] text-slate-500 hover:text-violet-700 underline">
-                        Base Maître
-                    </button>
+                    
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL GUIDE COMPILATION APPLICATION EXÉCUTABLE (.EXE / DESKTOP)       -->
-    <!-- ===================================================================== -->
-    <div id="exe-guide-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-[#fdfbf7] rounded-3xl shadow-2xl max-w-2xl w-full p-6 border border-orange-200 animate-fade-in space-y-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center">
-                        <i class="fa-solid fa-desktop"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-black text-slate-900">Transformer votre Logiciel en Exécutable (.EXE) & Le Publier</h3>
-                        <p class="text-[11px] text-slate-500">Protection totale de votre code source • Zéro accès au code pour les clients</p>
-                    </div>
-                </div>
-                <button onclick="closeExeGuideModal()" class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-
-            <div class="space-y-3 text-xs text-slate-700 leading-relaxed">
-                <div class="p-3.5 rounded-2xl bg-violet-50/80 border border-violet-100 space-y-1">
-                    <p class="font-black text-violet-900">Étape 1 : Générer le fichier Client Protégé (sans Base Maître ni Code)</p>
-                    <p>Dans votre <strong>Base Maître</strong>, enregistrez vos <strong>5 tarifs</strong> et votre <strong>code secret</strong>, puis cliquez sur <strong>« Générer l'Application Utilisateur »</strong>. Le fichier généré supprime physiquement votre Base Maître et bloque l'inspection du code.</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-teal-50/80 border border-teal-100 space-y-1">
-                    <p class="font-black text-teal-900">Étape 2 : Mise en Ligne Sécurisée (Gratuite)</p>
-                    <p>Renommez le fichier client généré en <code class="text-rose-700 font-bold">index.html</code> et déposez-le sur <strong>Netlify Drop</strong> (<span class="text-violet-700 font-semibold">app.netlify.com/drop</span>) ou <strong>Vercel</strong>. Vos clients accèdent uniquement à l'interface visuelle (Vue Utilisateur).</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-orange-50/80 border border-orange-100 space-y-1">
-                    <p class="font-black text-orange-900">Étape 3 : Compiler en véritable fichier .EXE Windows (100% fermé)</p>
-                    <p>Pour livrer un installeur Windows <code class="text-slate-900 font-bold">SYSCOHADA_Pro_Setup.exe</code> dont personne ne peut ouvrir ni modifier le code :</p>
-                    <ul class="list-disc pl-5 space-y-1 text-[11px] text-slate-600 pt-1">
-                        <li><strong>Option sans programmation (Web2Desk / Pake) :</strong> Collez votre lien Netlify dans <em>Web2Desk</em> pour obtenir immédiatement le fichier <code class="text-slate-900">.exe</code> Windows et <code class="text-slate-900">.dmg</code> Mac.</li>
-                        <li><strong>Option professionnelle Electron / Inno Setup :</strong> Empaquetez le dossier avec <code class="text-slate-900">electron-packager --asar</code> (l'archive <code class="text-slate-900">.asar</code> chiffre et verrouille tout le code source dans l'exécutable).</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="flex justify-end gap-2 pt-2">
-                <button onclick="downloadClientExecutableApp()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold transition">
-                    <i class="fa-solid fa-download mr-1.5"></i>Télécharger l'Application Client Maintenant
-                </button>
             </div>
         </div>
     </div>
@@ -489,13 +447,11 @@
             </div>
 
             <div class="flex items-center justify-end gap-2">
-                <button id="header-preview-toggle" onclick="toggleClientPreviewMode()" title="Voir exactement ce que voient les utilisateurs publics" class="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 border border-rose-200 text-rose-900 text-[11px] font-bold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-eye"></i>
-                    <span id="header-preview-label" class="hidden lg:inline">Vue Utilisateur</span>
-                </button>
-                <button id="header-admin-btn" onclick="openModule('securite')" title="Administration Générale & Base Maître" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-slate-800 text-[11px] font-bold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-crown text-orange-600"></i>
-                    <span class="hidden md:inline">Base Maître</span>
+                
+                
+                <button onclick="openClientOnboardingModal()" title="Renseigner ou modifier les infos de l'entreprise" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-[11px] font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-building"></i>
+                    <span class="hidden md:inline">Entreprise</span>
                 </button>
                 <button onclick="openShareModal()" class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-extrabold shadow-sm transition flex items-center gap-1.5">
                     <i class="fa-solid fa-share-nodes"></i>
@@ -503,6 +459,15 @@
                 </button>
             </div>
         </div>
+        <nav aria-label="Navigation principale des modules" class="max-w-7xl mx-auto px-4 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto text-[11px]">
+            <button type="button" onclick="goHome()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-violet-100 text-slate-800 hover:text-violet-900 font-bold whitespace-nowrap transition"><i class="fa-solid fa-house mr-1"></i>Accueil</button>
+            <button type="button" onclick="openModule('dashboard')" class="px-3 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-900 font-bold whitespace-nowrap transition"><i class="fa-solid fa-chart-pie mr-1"></i>Tableau de Bord</button>
+            <button type="button" onclick="openModule('comptabilite', 'journal')" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-900 font-bold whitespace-nowrap transition"><i class="fa-solid fa-book mr-1"></i>Comptabilité &amp; Journal</button>
+            <button type="button" onclick="openModule('comptabilite', 'plan')" class="px-3 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 font-bold whitespace-nowrap transition"><i class="fa-solid fa-list-ol mr-1"></i>Plan Comptable</button>
+            <button type="button" onclick="openModule('dsf')" class="px-3 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold whitespace-nowrap transition"><i class="fa-solid fa-file-invoice mr-1"></i>DSF &amp; Bilan</button>
+            <button type="button" onclick="openModule('stock')" class="px-3 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-900 font-bold whitespace-nowrap transition"><i class="fa-solid fa-boxes-stacked mr-1"></i>Stock</button>
+            <button type="button" onclick="openModule('fiscalite')" class="px-3 py-1 rounded-lg bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-900 font-bold whitespace-nowrap transition"><i class="fa-solid fa-scale-balanced mr-1"></i>Fiscalité CGI</button>
+        </nav>
     </header>
 
     <!-- ===================================================================== -->
@@ -530,7 +495,7 @@
                         <span class="text-rose-800 font-bold"><i class="fa-solid fa-wallet mr-1"></i>Règlement : MoMo • OM • Carte de Crédit</span>
                     </div>
                     <div class="flex flex-wrap gap-2.5 pt-1">
-                        <button onclick="openModule('comptabilite', 'plan comptable SYSCOHADA')" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-violet-600 hover:bg-violet-700 text-white transition shadow-sm">
+                        <button onclick="openModule('comptabilite', 'plan')" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-violet-600 hover:bg-violet-700 text-white transition shadow-sm">
                             <i class="fa-solid fa-sitemap mr-1.5"></i>Plan Comptable OHADA (révue et corrigé)
                         </button>
                         <button onclick="openModule('dsf')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-600 text-white transition shadow-sm">
@@ -685,16 +650,7 @@
                     </button>
 
                     <!-- 7. Sauge / Gris doux -->
-                    <button id="home-tile-securite" onclick="openModule('securite')" class="module-tile group bg-gradient-to-br from-stone-200/80 to-slate-100 border border-stone-300 hover:border-stone-400 rounded-2xl p-4 text-left flex flex-col justify-between min-h-[132px] shadow-xs relative">
-                        <span id="home-logs-badge" class="hidden absolute top-3 right-3 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-violet-600 text-white">0</span>
-                        <div class="w-9 h-9 rounded-xl bg-stone-300/80 text-stone-800 flex items-center justify-center text-base group-hover:scale-110 transition">
-                            <i class="fa-solid fa-database"></i>
-                        </div>
-                        <div class="mt-3">
-                            <h4 class="text-xs font-extrabold text-slate-900">Base Maître</h4>
-                            <p class="text-[10px] text-slate-700 mt-0.5 leading-snug">Tarifs, Code Secret & MoMo</p>
-                        </div>
-                    </button>
+                    
                 </div>
             </div>
         </section>
@@ -748,8 +704,18 @@
                             </div>
                         </div>
                     </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-extrabold text-slate-800"><i class="fa-solid fa-route text-violet-600 mr-1.5"></i>Votre Cheminement &amp; Progrès</span>
+                            <span id="progress-percent-text" class="font-black text-violet-700">0%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-violet-600 to-teal-500 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div id="progress-checklist" class="space-y-1.5 pt-1"></div>
+                    </div>
                     <button onclick="openModule('dsf')" class="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold transition">
-                        Consulter la DSF & le Bilan Automatique
+                        Consulter la DSF &amp; le Bilan Automatique
                     </button>
                 </div>
             </div>
@@ -1116,139 +1082,7 @@
         </section>
 
         <!-- 6. BASE MAÎTRE -->
-        <section id="view-securite" class="view-section hidden space-y-6 animate-fade-in">
-            <div class="bg-gradient-to-r from-stone-100 via-white to-violet-50 rounded-2xl p-5 border border-stone-200 shadow-2xs space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-orange-100 text-orange-900">Coffre-Fort Exclusif — Machine de la Présidente Fondatrice</span>
-                        <h3 class="text-base font-black text-slate-900 mt-1">Administration Générale, Tarifs Gravés & Contrôle des Licences</h3>
-                        <p class="text-xs text-slate-600">Statut actuel : <strong id="admin-license-status" class="text-teal-700">Essai 14j</strong></p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="downloadClientExecutableApp()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-teal-600 hover:bg-teal-700 text-white transition">
-                            <i class="fa-solid fa-desktop mr-1.5"></i>Générer l'Application Utilisateur (Protégée)
-                        </button>
-                        <button onclick="openExeGuideModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-100 hover:bg-orange-200 border border-orange-300 text-orange-950 transition">
-                            <i class="fa-solid fa-cube mr-1.5"></i>Guide Compilation .EXE & Mise en Ligne
-                        </button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-stone-200 text-xs">
-                    <div class="p-3.5 rounded-xl bg-orange-50/80 border border-orange-200 space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="font-black text-orange-950"><i class="fa-solid fa-crown mr-1"></i>1. ÉCRAN SUR VOTRE MACHINE (PRÉSIDENTE)</span>
-                            <span class="px-2 py-0.5 rounded bg-orange-200/80 text-orange-950 text-[10px] font-bold">Mode Maître</span>
-                        </div>
-                        <p class="text-slate-700 text-[11px]">• Affiche les <strong>7 modules</strong> y compris le carré <strong>Base Maître</strong>.</p>
-                        <p class="text-slate-700 text-[11px]">• Permet de fixer vos <strong>5 tarifs</strong>, votre <strong>code secret</strong>, de bloquer/débloquer et de consulter les notifications.</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-violet-50/80 border border-violet-200 space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="font-black text-violet-950"><i class="fa-solid fa-users mr-1"></i>2. ÉCRAN REÇU PAR LES UTILISATEURS PUBLICS</span>
-                            <button onclick="toggleClientPreviewMode()" class="px-2 py-0.5 rounded bg-violet-200/80 hover:bg-violet-300 text-violet-950 text-[10px] font-bold underline">Tester l'écran utilisateur</button>
-                        </div>
-                        <p class="text-slate-700 text-[11px]">• Ouvre d'abord la <strong>page d'accueil</strong>, puis demande l'<strong>identification de l'entreprise</strong> dès qu'on clique sur un module.</p>
-                        <p class="text-slate-700 text-[11px]">• La <strong>Base Maître est totalement supprimée</strong> et le code source est verrouillé.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 border border-orange-200 shadow-2xs space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <span class="text-[10px] font-extrabold uppercase text-orange-800">Étape 0 — Grille Tarifaire Officielle (Gravée dans l'Application Utilisateur)</span>
-                        <h4 class="text-sm font-black text-slate-900">Saisissez vos Prix d'Abonnement en FCFA :</h4>
-                    </div>
-                    <button type="button" onclick="savePricingSettings()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-orange-500 hover:bg-orange-600 text-white transition">
-                        <i class="fa-solid fa-floppy-disk mr-1.5"></i>Graver mes 5 Tarifs
-                    </button>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                    <div class="bg-violet-50/70 p-3 rounded-xl border border-violet-200">
-                        <label class="block text-[11px] font-bold text-violet-900 mb-1">Hebdomadaire (7j)</label>
-                        <input type="number" id="price-input-HEBDO" min="0" placeholder="Ex: 3500" class="w-full px-2.5 py-2 rounded-lg border border-violet-200 bg-white text-slate-900 text-xs font-bold">
-                    </div>
-                    <div class="bg-teal-50/70 p-3 rounded-xl border border-teal-200">
-                        <label class="block text-[11px] font-bold text-teal-900 mb-1">Mensuel (30j)</label>
-                        <input type="number" id="price-input-MENSUEL" min="0" placeholder="Ex: 10000" class="w-full px-2.5 py-2 rounded-lg border border-teal-200 bg-white text-slate-900 text-xs font-bold">
-                    </div>
-                    <div class="bg-rose-50/70 p-3 rounded-xl border border-rose-200">
-                        <label class="block text-[11px] font-bold text-rose-900 mb-1">Trimestriel (90j)</label>
-                        <input type="number" id="price-input-TRIMESTRIEL" min="0" placeholder="Ex: 27000" class="w-full px-2.5 py-2 rounded-lg border border-rose-200 bg-white text-slate-900 text-xs font-bold">
-                    </div>
-                    <div class="bg-orange-50/70 p-3 rounded-xl border border-orange-200">
-                        <label class="block text-[11px] font-bold text-orange-900 mb-1">Semestriel (180j)</label>
-                        <input type="number" id="price-input-SEMESTRIEL" min="0" placeholder="Ex: 50000" class="w-full px-2.5 py-2 rounded-lg border border-orange-200 bg-white text-slate-900 text-xs font-bold">
-                    </div>
-                    <div class="bg-sky-50/70 p-3 rounded-xl border border-sky-200">
-                        <label class="block text-[11px] font-bold text-sky-900 mb-1">Annuel (365j)</label>
-                        <input type="number" id="price-input-ANNUEL" min="0" placeholder="Ex: 90000" class="w-full px-2.5 py-2 rounded-lg border border-sky-200 bg-white text-slate-900 text-xs font-bold">
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl p-5 border border-teal-200 shadow-2xs space-y-3">
-                    <span class="text-[10px] font-extrabold uppercase text-teal-800">Étape A — Votre Code Secret Maître</span>
-                    <input type="text" id="license-master-code" placeholder="Saisissez votre code secret..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs font-bold">
-                    <p id="master-code-status-hint" class="text-[11px] text-slate-500"></p>
-                    <button type="button" onclick="saveMasterSecretCode()" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold transition">Capturer le Code Secret</button>
-                </div>
-
-                <div class="bg-white rounded-2xl p-5 border border-violet-200 shadow-2xs space-y-3">
-                    <span class="text-[10px] font-extrabold uppercase text-violet-800">Étape B — Libérer après Paiement</span>
-                    <select id="admin-grant-duration" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs font-bold">
-                        <option value="7">+7 Jours (Hebdomadaire)</option>
-                        <option value="30" selected>+30 Jours (Mensuel)</option>
-                        <option value="90">+90 Jours (Trimestriel)</option>
-                        <option value="180">+180 Jours (Semestriel)</option>
-                        <option value="365">+365 Jours (Annuel)</option>
-                    </select>
-                    <input type="date" id="license-expiry-date" readonly class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 text-xs">
-                    <button type="button" onclick="renewCustomDurationLicense()" class="w-full py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold transition">Valider & Libérer l'Accès</button>
-                </div>
-
-                <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-2xs space-y-3">
-                    <span class="text-[10px] font-extrabold uppercase text-rose-800">Étape C — Verrouillage Immédiat</span>
-                    <input type="password" id="admin-confirm-lock-code" placeholder="Confirmez votre code secret..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs font-bold">
-                    <button type="button" onclick="confirmAndLockWithCode()" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition">Verrouiller Tout Immédiatement</button>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h4 class="text-sm font-black text-slate-900">Registre des Entreprises Enregistrées, Essais 14j & Notifications</h4>
-                    <div class="flex gap-2">
-                        <button type="button" onclick="sendConsultationsReportToDirector()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600 text-white">Envoyer sur mon WhatsApp</button>
-                        <button type="button" onclick="clearConsultationLogs()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Vider</button>
-                    </div>
-                </div>
-                <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                    <table class="w-full text-left text-xs">
-                        <thead class="bg-slate-100 text-[10px] uppercase text-slate-600">
-                            <tr><th class="py-2 px-3">Date & Heure</th><th class="py-2 px-3">Événement</th><th class="py-2 px-3">Entreprise, Ville, Tél & Règlement</th><th class="py-2 px-3">Statut</th></tr>
-                        </thead>
-                        <tbody id="consultation-logs-body" class="divide-y divide-slate-100"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap gap-2 items-center">
-                    <input type="text" id="setting-company" placeholder="Nom de structure (optionnel)" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs">
-                    <input type="text" id="setting-niu" placeholder="NIU (optionnel)" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs">
-                    <button type="button" onclick="saveCompanySettings()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Enregistrer</button>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="exportDataJSON()" class="px-3.5 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-900 text-xs font-bold">Sauvegarder Base (.JSON)</button>
-                    <label class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs font-bold cursor-pointer">
-                        Restaurer Base (.JSON)<input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
-                    </label>
-                    <button type="button" onclick="resetToCleanSlate()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-xs font-bold">Vider les Saisies</button>
-                </div>
-            </div>
-        </section>
+        
 
     </main>
 
@@ -1270,7 +1104,7 @@
     <script>
         const STORAGE_KEY = 'syscohada_pro_cameroun_v3_clean';
         const CLIENT_STORAGE_KEY = 'syscohada_pro_client_terminal_v1';
-        const EMBEDDED_CLIENT_CONFIG = null;
+        const EMBEDDED_CLIENT_CONFIG = {"pricing":{"HEBDO":0,"MENSUEL":0,"TRIMESTRIEL":0,"SEMESTRIEL":0,"ANNUEL":0},"clientBuild":true};
         const IS_LOCKED_PUBLIC_BUILD = Boolean(EMBEDDED_CLIENT_CONFIG) || new URLSearchParams(window.location.search).get('mode') === 'client';
         let simulatedClientView = false;
 
@@ -1620,10 +1454,6 @@
         }
 
         function ensureRegisteredBeforeRecording(nextAction = null) {
-            if (isUserViewActive() && !appState.company.registered) {
-                openClientOnboardingModal(nextAction);
-                return false;
-            }
             return true;
         }
 
@@ -1682,11 +1512,11 @@
                 : 'Entreprise utilisatrice en ligne';
             logConsultationEvent('Alerte Fin des 14 Jours d\'Essai', info, 'Expiré — Paiement Requis');
             const msg = encodeURIComponent(
-                `⏰ FIN DES 2 SEMAINES D'ESSAI GRATUIT — DEMANDE DE CONTINUATION\n` +
+                `⏰ FIN DES 2 SEMAINES D\'ESSAI GRATUIT — DEMANDE DE CONTINUATION\n` +
                 `Bonjour Présidente Fondatrice Mbogning Yemgi Marie Ornel,\n` +
-                `L'entreprise suivante a terminé ses 14 jours d'essai gratuit sur SYSCOHADA Pro et souhaite continuer :\n` +
+                `L\'entreprise suivante a terminé ses 14 jours d\'essai gratuit sur SYSCOHADA Pro et souhaite continuer :\n` +
                 `• Entreprise : ${info}\n` +
-                `Merci de m'indiquer les modalités de validation après paiement.`
+                `Merci de m\'indiquer les modalités de validation après paiement.`
             );
             window.open(`https://wa.me/237657185030?text=${msg}`, '_blank');
         }
@@ -1715,6 +1545,7 @@
         }
 
         function goHome() {
+            masterSessionUnlocked = false;
             document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
             document.getElementById('view-home').classList.remove('hidden');
             const backBtn = document.getElementById('btn-back-home');
@@ -1724,9 +1555,90 @@
             refreshAllViews();
         }
 
+        let masterSessionUnlocked = false;
+
+        function openMasterGateModal() {
+            const modal = document.getElementById('master-gate-modal');
+            const input = document.getElementById('master-gate-input');
+            const desc = document.getElementById('master-gate-desc');
+            const label = document.getElementById('master-gate-label');
+            const feedback = document.getElementById('master-gate-feedback');
+            if (!modal || !input) return;
+
+            input.value = '';
+            feedback.textContent = '';
+            if (!appState.license.masterCode) {
+                desc.innerHTML = 'Aucun code secret n\'est encore enregistré sur cette machine. <strong>Définissez maintenant votre code secret maître</strong> pour sécuriser définitivement l\'accès à la Base Maître.';
+                label.textContent = 'Créer votre Code Secret Maître (min. 4 caractères) :';
+            } else {
+                desc.innerHTML = 'Saisissez votre <strong>code secret maître</strong> pour ouvrir la Base Maître. Dès que le code exact est saisi, la validation est automatique.';
+                label.textContent = 'Code Secret Maître :';
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => input.focus(), 60);
+        }
+
+        function closeMasterGateModal() {
+            const modal = document.getElementById('master-gate-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function handleMasterGateAutoValidate() {
+            const input = document.getElementById('master-gate-input');
+            const feedback = document.getElementById('master-gate-feedback');
+            if (!input || !appState.license.masterCode) return;
+            const typed = input.value.trim();
+            if (typed && typed === appState.license.masterCode) {
+                feedback.className = 'text-[11px] font-bold text-teal-700';
+                feedback.textContent = '✔ Code reconnu ! Ouverture automatique de la Base Maître...';
+                masterSessionUnlocked = true;
+                setTimeout(() => {
+                    closeMasterGateModal();
+                    openModule('securite');
+                }, 180);
+            }
+        }
+
+        function verifyMasterGateManual() {
+            const input = document.getElementById('master-gate-input');
+            const feedback = document.getElementById('master-gate-feedback');
+            if (!input) return;
+            const typed = input.value.trim();
+            if (!appState.license.masterCode) {
+                if (typed.length < 4) {
+                    feedback.className = 'text-[11px] font-bold text-rose-700';
+                    feedback.textContent = 'Veuillez choisir un code d\'au moins 4 caractères.';
+                    return;
+                }
+                appState.license.masterCode = typed;
+                saveState();
+                masterSessionUnlocked = true;
+                closeMasterGateModal();
+                showToast('Code secret enregistré et Base Maître déverrouillée !', 'success');
+                openModule('securite');
+                return;
+            }
+            if (typed === appState.license.masterCode) {
+                masterSessionUnlocked = true;
+                closeMasterGateModal();
+                openModule('securite');
+            } else {
+                feedback.className = 'text-[11px] font-bold text-rose-700';
+                feedback.textContent = '✖ Code secret incorrect. Accès refusé.';
+            }
+        }
+
         function openModule(moduleName, subTab = null) {
             if (isUserViewActive() && moduleName === 'securite') {
-                showToast('Espace réservé exclusivement à la machine de la Présidente Fondatrice.', 'error');
+                showToast('Espace réservé exclusivement à la Direction Exécutive.', 'error');
+                return;
+            }
+            if (moduleName === 'securite' && !masterSessionUnlocked) {
+                openMasterGateModal();
                 return;
             }
             document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
@@ -1854,18 +1766,18 @@
 
             document.getElementById('dsf-bilan-passif-body').innerHTML = `
                 <tr><td class="py-2.5 px-4 text-slate-700">Capitaux Propres & Réserves (10 à 14)</td><td class="py-2.5 px-4 text-right font-bold text-slate-900">${formatFCFA(capitaux)}</td></tr>
-                <tr><td class="py-2.5 px-4 text-slate-700">Résultat Net de l'Exercice (13)</td><td class="py-2.5 px-4 text-right font-bold ${resultatNet >= 0 ? 'text-teal-700' : 'text-rose-700'}">${formatFCFA(resultatNet)}</td></tr>
+                <tr><td class="py-2.5 px-4 text-slate-700">Résultat Net de l\'Exercice (13)</td><td class="py-2.5 px-4 text-right font-bold ${resultatNet >= 0 ? 'text-teal-700' : 'text-rose-700'}">${formatFCFA(resultatNet)}</td></tr>
                 <tr><td class="py-2.5 px-4 text-slate-700">Dettes Financières & Provisions (16 à 19)</td><td class="py-2.5 px-4 text-right font-bold text-slate-900">${formatFCFA(dettesFin)}</td></tr>
                 <tr><td class="py-2.5 px-4 text-slate-700">Passif Circulant & Trésorerie Passif (4C / 5C)</td><td class="py-2.5 px-4 text-right font-bold text-slate-900">${formatFCFA(dettesCirc + tresoPassif)}</td></tr>
             `;
             document.getElementById('dsf-total-passif').textContent = formatFCFA(totalPassif);
 
             document.getElementById('dsf-resultat-body').innerHTML = `
-                <tr><td class="py-2.5 px-4 text-slate-900 font-semibold">Chiffre d'Affaires & Produits d'Exploitation</td><td class="py-2.5 px-4 text-slate-500">70 à 77</td><td class="py-2.5 px-4 text-right font-bold text-teal-700">${formatFCFA(ventes)}</td></tr>
+                <tr><td class="py-2.5 px-4 text-slate-900 font-semibold">Chiffre d\'Affaires & Produits d\'Exploitation</td><td class="py-2.5 px-4 text-slate-500">70 à 77</td><td class="py-2.5 px-4 text-right font-bold text-teal-700">${formatFCFA(ventes)}</td></tr>
                 <tr><td class="py-2.5 px-4 text-slate-700">Achats Consommés, Transports & Services Extérieurs</td><td class="py-2.5 px-4 text-slate-500">60 à 63</td><td class="py-2.5 px-4 text-right text-rose-700">- ${formatFCFA(achats + servicesExt)}</td></tr>
                 <tr class="bg-violet-50/70 font-bold"><td class="py-2.5 px-4 text-violet-900">VALEUR AJOUTÉE (VA)</td><td class="py-2.5 px-4 text-slate-500">SIG 1</td><td class="py-2.5 px-4 text-right text-violet-900">${formatFCFA(valeurAjoutee)}</td></tr>
                 <tr><td class="py-2.5 px-4 text-slate-700">Impôts, Taxes & Charges de Personnel</td><td class="py-2.5 px-4 text-slate-500">64 & 66</td><td class="py-2.5 px-4 text-right text-rose-700">- ${formatFCFA(impotsTaxes + personnel)}</td></tr>
-                <tr class="bg-sky-50/70 font-bold"><td class="py-2.5 px-4 text-sky-900">EXCÉDENT BRUT D'EXPLOITATION (EBE)</td><td class="py-2.5 px-4 text-slate-500">SIG 2</td><td class="py-2.5 px-4 text-right text-sky-900">${formatFCFA(ebe)}</td></tr>
+                <tr class="bg-sky-50/70 font-bold"><td class="py-2.5 px-4 text-sky-900">EXCÉDENT BRUT D\'EXPLOITATION (EBE)</td><td class="py-2.5 px-4 text-slate-500">SIG 2</td><td class="py-2.5 px-4 text-right text-sky-900">${formatFCFA(ebe)}</td></tr>
                 <tr><td class="py-2.5 px-4 text-slate-700">Dotations aux Amortissements & Provisions</td><td class="py-2.5 px-4 text-slate-500">68 & 69</td><td class="py-2.5 px-4 text-right text-rose-700">- ${formatFCFA(dotations)}</td></tr>
                 <tr><td class="py-2.5 px-4 text-slate-700">Résultat Hors Activités Ordinaires (HAO)</td><td class="py-2.5 px-4 text-slate-500">Classe 8</td><td class="py-2.5 px-4 text-right text-slate-800">${formatFCFA(haoNet)}</td></tr>
                 <tr><td class="py-2.5 px-4 text-slate-700">Impôt sur les Sociétés Estimé (IS 33% CGI)</td><td class="py-2.5 px-4 text-slate-500">891</td><td class="py-2.5 px-4 text-right text-orange-800">- ${formatFCFA(isEstime)}</td></tr>
@@ -1951,220 +1863,189 @@
         function downloadClientExecutableApp() {
             const payload = JSON.stringify({
                 pricing: appState.pricing || { HEBDO: 0, MENSUEL: 0, TRIMESTRIEL: 0, SEMESTRIEL: 0, ANNUEL: 0 },
-                masterCode: appState.license.masterCode || ''
+                clientBuild: true
             });
             let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            fullHtml = fullHtml.replace('const EMBEDDED_CLIENT_CONFIG = null;', 'const EMBEDDED_CLIENT_CONFIG = ' + payload + ';');
-            fullHtml = fullHtml.replace(/<section id="view-securite"[\s\S]*?<\/section>/, '');
-            fullHtml = fullHtml.replace(/<div id="exe-guide-modal"[\s\S]*?<\/div>\s*<\/div>/, '');
+            fullHtml = fullHtml.replace(
+                /const EMBEDDED_CLIENT_CONFIG = \{.*?\};/,
+                'const EMBEDDED_CLIENT_CONFIG = ' + payload + ';'
+            );
             const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'SYSCOHADA_Pro_Application_Client.html';
+            a.download = 'SYSCOHADA_Pro_Application.html';
             a.click();
-            showToast('Application Utilisateur générée (sans Base Maître ni code source) !', 'success');
-        }
-
-        function toggleClientPreviewMode() {
-            if (IS_LOCKED_PUBLIC_BUILD) return;
-            simulatedClientView = !simulatedClientView;
-            if (simulatedClientView) {
-                goHome();
-                showToast('Aperçu Vue Utilisateur Public activé (Accueil visible, fiche au clic).', 'warning');
-            } else {
-                closeClientOnboarding();
-                showToast('Retour à votre Vue Présidente Fondatrice (Base Maître active).', 'success');
-            }
-            refreshAllViews();
-        }
-
-        function notifyDirectorPaymentRequest() {
-            const comp = document.getElementById('pay-client-company').value.trim() || appState.company.name || 'Nouveau Client';
-            const phone = document.getElementById('pay-client-phone').value.trim() || appState.company.phone || 'Non précisé';
-            const operator = document.getElementById('pay-momo-operator').value;
-            const txid = document.getElementById('pay-momo-txid').value.trim() || 'Non renseigné';
-            let paymentExtra = '';
-            if (operator.includes('Carte de Crédit')) {
-                const holder = document.getElementById('pay-cc-holder')?.value.trim() || 'Non précisé';
-                const rawNum = (document.getElementById('pay-cc-number')?.value || '').replace(/\s+/g, '');
-                const last4 = rawNum.length >= 4 ? '**** ' + rawNum.slice(-4) : 'Carte renseignée';
-                paymentExtra = ` | Titulaire: ${holder} (${last4})`;
-            }
-            const planTarif = (appState.pricing && appState.pricing[selectedPaymentPlan.code] > 0)
-                ? formatFCFA(appState.pricing[selectedPaymentPlan.code])
-                : 'Non précisé';
-            if (comp && comp !== 'Nouveau Client') {
-                appState.company.name = comp;
-                saveState();
-            }
-            logConsultationEvent(`Paiement (${selectedPaymentPlan.label} - ${planTarif})`, `${comp} • ${phone} • ${operator}${paymentExtra} • Réf: ${txid}`, 'Notification Règlement');
-            renderSecuritySettings();
-
-            const msg = encodeURIComponent(
-                `Bonjour Présidente Fondatrice Mbogning Yemgi Marie Ornel,\n` +
-                `Je viens d'effectuer un règlement pour SYSCOHADA Pro :\n` +
-                `• Formule / Délai : ${selectedPaymentPlan.label} (${planTarif})\n` +
-                `• Mode de règlement : ${operator}${paymentExtra}\n` +
-                `• Réf. Transaction / Montant : ${txid}\n` +
-                `• Entreprise : ${comp} (${phone})\n` +
-                `• Localisation : ${appState.company.city || 'Cameroun'} ${appState.company.address || ''}\n` +
-                `Merci de valider dans votre base de données et de m'envoyer ma clé d'activation.`
-            );
-            window.open(`https://wa.me/237657185030?text=${msg}`, '_blank');
-            showToast('Notification de règlement enregistrée et transmise à la Présidente Fondatrice !', 'success');
-        }
-
-        function unlockFromPaymentModal() {
-            const code = document.getElementById('pay-modal-unlock-code').value.trim();
-            if (!appState.license.masterCode) return showToast('Aucune clé maître enregistrée.', 'warning');
-            if (code === appState.license.masterCode) {
-                appState.company.registered = true;
-                grantDaysToLicense(selectedPaymentPlan.days);
-                closePaymentModal();
-                checkLicenseAccess();
-            } else {
-                showToast('Code incorrect.', 'error');
-            }
-        }
-
-        function saveMasterSecretCode() {
-            const newCode = document.getElementById('license-master-code').value.trim();
-            if (!newCode) return showToast('Veuillez d\'abord saisir votre code secret.', 'warning');
-            appState.license.masterCode = newCode;
-            saveState(); renderSecuritySettings();
-            showToast('Code secret capturé et enregistré dans votre base maître !', 'success');
-        }
-
-        function grantDaysToLicense(days) {
-            const next = new Date();
-            next.setDate(next.getDate() + Number(days));
-            appState.license.mode = 'PAID_ACTIVE';
-            appState.license.active = true;
-            appState.license.expiryDate = next.toISOString().slice(0, 10);
-            saveState();
-            logConsultationEvent(`Licence Libérée (+${days} jours)`, appState.company.name || 'Client MoMo', 'Validé');
-            refreshAllViews();
-            showToast(`Accès validé pour ${days} jours (jusqu'au ${appState.license.expiryDate}) !`, 'success');
-        }
-
-        function renewCustomDurationLicense() {
-            grantDaysToLicense(Number(document.getElementById('admin-grant-duration').value) || 30);
-        }
-
-        function confirmAndLockWithCode() {
-            if (!appState.license.masterCode) return showToast('Saisissez et capturez d\'abord votre code secret à l\'Étape A.', 'warning');
-            const typed = document.getElementById('admin-confirm-lock-code').value.trim();
-            if (typed !== appState.license.masterCode) return showToast('Code secret incorrect !', 'error');
-            document.getElementById('admin-confirm-lock-code').value = '';
-            suspendClientLicense();
-            logConsultationEvent('Verrouillage par la Présidente Fondatrice', 'Accès suspendu', 'Verrouillé');
-        }
-
-        function sendConsultationsReportToDirector() {
-            const lines = appState.consultationLogs.slice(0, 10).map(l => `• [${l.time}] ${l.action} — ${l.details}`).join('\n');
-            window.open(`https://wa.me/237657185030?text=${encodeURIComponent('📋 REGISTRE DES CONSULTATIONS SYSCOHADA PRO :\n' + (lines || 'Aucune consultation enregistrée.'))}`, '_blank');
-        }
-
-        function clearConsultationLogs() {
-            appState.consultationLogs = [];
-            saveState(); renderSecuritySettings();
-            showToast('Historique des consultations effacé.', 'warning');
+            showToast('Application générée et téléchargée !', 'success');
         }
 
         function computeAccountBalances() {
-            const map = {};
-            appState.journal.forEach(entry => {
-                if (!map[entry.account]) {
-                    map[entry.account] = { code: entry.account, name: getAccountName(entry.account), totalDebit: 0, totalCredit: 0, movements: [] };
+            const map = new Map();
+            (appState.journal || []).forEach(item => {
+                const code = String(item.account || '').trim();
+                if (!code) return;
+                if (!map.has(code)) {
+                    map.set(code, {
+                        code,
+                        name: getAccountName(code),
+                        totalDebit: 0,
+                        totalCredit: 0,
+                        movements: []
+                    });
                 }
-                map[entry.account].totalDebit += Number(entry.debit) || 0;
-                map[entry.account].totalCredit += Number(entry.credit) || 0;
-                map[entry.account].movements.push(entry);
+                const acc = map.get(code);
+                const d = Number(item.debit) || 0;
+                const c = Number(item.credit) || 0;
+                acc.totalDebit += d;
+                acc.totalCredit += c;
+                acc.movements.push(item);
             });
-            return Object.values(map).sort((a, b) => a.code.localeCompare(b.code));
+            return Array.from(map.values()).sort((a, b) => a.code.localeCompare(b.code));
         }
 
         function renderDashboard() {
             const balances = computeAccountBalances();
-            let ca = 0, charges = 0, tvaColl = 0, tvaDed = 0, banque = 0, caisse = 0;
-            balances.forEach(acc => {
-                const d = acc.code.charAt(0);
-                if (d === '7') ca += (acc.totalCredit - acc.totalDebit);
-                if (d === '6') charges += (acc.totalDebit - acc.totalCredit);
-                if (acc.code.startsWith('443')) tvaColl += (acc.totalCredit - acc.totalDebit);
-                if (acc.code.startsWith('445')) tvaDed += (acc.totalDebit - acc.totalCredit);
-                if (acc.code.startsWith('52')) banque += (acc.totalDebit - acc.totalCredit);
-                if (acc.code.startsWith('57')) caisse += (acc.totalDebit - acc.totalCredit);
+            let ca = 0, charges = 0, banque = 0, caisse = 0, tvaColl = 0, tvaDed = 0;
+
+            balances.forEach(a => {
+                if (a.code.startsWith('7')) ca += (a.totalCredit - a.totalDebit);
+                if (a.code.startsWith('6')) charges += (a.totalDebit - a.totalCredit);
+                if (a.code.startsWith('52')) banque += (a.totalDebit - a.totalCredit);
+                if (a.code.startsWith('57')) caisse += (a.totalDebit - a.totalCredit);
+                if (a.code.startsWith('443')) tvaColl += (a.totalCredit - a.totalDebit);
+                if (a.code.startsWith('445')) tvaDed += (a.totalDebit - a.totalCredit);
             });
 
-            let stockValue = 0, lowCount = 0;
-            appState.products.forEach(p => { stockValue += (p.qty * p.cmup); if (p.qty <= p.minStock) lowCount++; });
+            const resultatNet = ca - charges;
+            const stockVal = (appState.products || []).reduce((s, p) => s + ((Number(p.qty) || 0) * (Number(p.cmup) || 0)), 0);
+            const lowStockCount = (appState.products || []).filter(p => (Number(p.qty) || 0) <= (Number(p.minStock) || 0)).length;
+            const tvaNette = Math.max(0, tvaColl - tvaDed);
 
-            const homeBadge = document.getElementById('home-stock-badge');
-            if (homeBadge) {
-                if (lowCount > 0) { homeBadge.textContent = lowCount; homeBadge.classList.remove('hidden'); }
-                else homeBadge.classList.add('hidden');
+            const elCa = document.getElementById('kpi-ca');
+            const elRes = document.getElementById('kpi-resultat');
+            const elStock = document.getElementById('kpi-stock');
+            const elStockSub = document.getElementById('kpi-stock-sub');
+            const elTva = document.getElementById('kpi-tva');
+            const elBanque = document.getElementById('dash-banque');
+            const elCaisse = document.getElementById('dash-caisse');
+            const homeStockBadge = document.getElementById('home-stock-badge');
+
+            if (elCa) elCa.textContent = formatFCFA(ca);
+            if (elRes) {
+                elRes.textContent = formatFCFA(resultatNet);
+                elRes.className = 'text-xl font-black mt-2 ' + (resultatNet >= 0 ? 'text-teal-800' : 'text-rose-700');
+            }
+            if (elStock) elStock.textContent = formatFCFA(stockVal);
+            if (elStockSub) elStockSub.textContent = `${(appState.products || []).length} référence(s) (${lowStockCount} alerte(s))`;
+            if (elTva) elTva.textContent = formatFCFA(tvaNette);
+            if (elBanque) elBanque.textContent = formatFCFA(banque);
+            if (elCaisse) elCaisse.textContent = formatFCFA(caisse);
+
+            if (homeStockBadge) {
+                homeStockBadge.textContent = lowStockCount;
+                homeStockBadge.classList.toggle('hidden', lowStockCount === 0);
             }
 
-            document.getElementById('kpi-ca').textContent = formatFCFA(ca);
-            document.getElementById('kpi-resultat').textContent = formatFCFA(ca - charges);
-            document.getElementById('kpi-stock').textContent = formatFCFA(stockValue);
-            document.getElementById('kpi-stock-sub').textContent = `${appState.products.length} références (${lowCount} alerte)`;
-            document.getElementById('kpi-tva').textContent = formatFCFA(tvaColl - tvaDed);
-            document.getElementById('dash-banque').textContent = formatFCFA(banque);
-            document.getElementById('dash-caisse').textContent = formatFCFA(caisse);
+            // Progression & Cheminement de l'utilisateur
+            updateUserProgressWidget(balances.length, (appState.journal || []).length, (appState.products || []).length);
 
-            const ctx = document.getElementById('financeChart');
-            if (ctx && typeof Chart !== 'undefined') {
-                if (financeChartInstance) financeChartInstance.destroy();
-                financeChartInstance = new Chart(ctx, {
+            // Graphique Chart.js
+            const canvas = document.getElementById('financeChart');
+            if (canvas && typeof Chart !== 'undefined') {
+                if (financeChartInstance) {
+                    financeChartInstance.destroy();
+                }
+                financeChartInstance = new Chart(canvas.getContext('2d'), {
                     type: 'bar',
                     data: {
-                        labels: ['Chiffre d\'Affaires', 'Charges (Cl.6)', 'Trésorerie (Cl.5)', 'Stock (Cl.3)'],
+                        labels: ['Produits (Cl. 7)', 'Charges (Cl. 6)', 'Résultat Net', 'Trésorerie (Cl. 5)', 'Stocks (CMUP)'],
                         datasets: [{
-                            data: [ca, charges, banque + caisse, stockValue],
-                            backgroundColor: ['#8b5cf6', '#f43f5e', '#14b8a6', '#f97316'],
-                            borderRadius: 8,
-                            barThickness: 38
+                            label: 'Montants en FCFA',
+                            data: [Math.max(0, ca), Math.max(0, charges), resultatNet, Math.max(0, banque + caisse), Math.max(0, stockVal)],
+                            backgroundColor: ['#7c3aed', '#f43f5e', '#0d9488', '#0284c7', '#f97316'],
+                            borderRadius: 10
                         }]
                     },
                     options: {
-                        responsive: true, maintainAspectRatio: false,
-                        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ' ' + formatFCFA(c.raw) } } },
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
                         scales: {
-                            y: { beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { color: '#64748b', font: { size: 10 } } },
-                            x: { grid: { display: false }, ticks: { color: '#334155', font: { size: 11, weight: '700' } } }
+                            y: { beginAtZero: true, ticks: { font: { size: 11 } } },
+                            x: { ticks: { font: { size: 11, weight: 'bold' } } }
                         }
                     }
                 });
             }
         }
 
+        function updateUserProgressWidget(accountsUsedCount, entriesCount, productsCount) {
+            const steps = [
+                { done: entriesCount > 0, label: 'Écritures comptables saisies au Journal (' + entriesCount + ')' },
+                { done: accountsUsedCount >= 2, label: 'Comptes OHADA mouvementés (' + accountsUsedCount + ')' },
+                { done: productsCount > 0, label: 'Articles de stock enregistrés (' + productsCount + ')' },
+                { done: entriesCount > 0, label: 'DSF, Bilan & Compte de Résultat générés' }
+            ];
+            const completed = steps.filter(s => s.done).length;
+            const pct = Math.round((completed / steps.length) * 100);
+            const bar = document.getElementById('progress-bar-fill');
+            const pctEl = document.getElementById('progress-percent-text');
+            const listEl = document.getElementById('progress-checklist');
+            if (bar) bar.style.width = pct + '%';
+            if (pctEl) pctEl.textContent = pct + '%';
+            if (listEl) {
+                listEl.innerHTML = steps.map(st => `
+                    <div class="flex items-center gap-2 text-xs ${st.done ? 'text-teal-800 font-bold' : 'text-slate-500'}">
+                        <i class="fa-solid ${st.done ? 'fa-circle-check text-teal-600' : 'fa-circle text-slate-300'}"></i>
+                        <span>${st.label}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function buildAccountOptionsHTML(selectedCode = '') {
+            return PLAN_COMPTABLE_INTEGRAL
+                .filter(a => a.code.length >= 3)
+                .map(a => `<option value="${a.code}" ${a.code === String(selectedCode) ? 'selected' : ''}>${a.code} — ${a.name}</option>`)
+                .join('');
+        }
+
         function initJournalForm() {
             const dateInput = document.getElementById('entry-date');
-            if (dateInput) dateInput.valueAsDate = new Date();
+            if (dateInput && !dateInput.value) {
+                dateInput.value = new Date().toISOString().slice(0, 10);
+            }
             const tbody = document.getElementById('entry-lines-body');
             if (!tbody) return;
             tbody.innerHTML = '';
             addEntryLine('411', '', 0, 0);
             addEntryLine('701', '', 0, 0);
-            updateFormBalance();
         }
 
-        function addEntryLine(defaultAccount = '571', customLabel = '', debitVal = 0, creditVal = 0) {
+        function addEntryLine(defaultCode = '411', subLabel = '', debitVal = 0, creditVal = 0) {
             const tbody = document.getElementById('entry-lines-body');
             if (!tbody) return;
             const tr = document.createElement('tr');
-            tr.className = 'entry-line-row';
-            const optionsHTML = PLAN_COMPTABLE_INTEGRAL
-                .map(acc => `<option value="${acc.code}" ${acc.code === defaultAccount ? 'selected' : ''}>${acc.code} - ${acc.name}</option>`)
-                .join('');
+            tr.className = 'entry-line-row hover:bg-slate-50';
             tr.innerHTML = `
-                <td class="p-2"><select class="line-account w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs bg-slate-50 text-slate-900">${optionsHTML}</select></td>
-                <td class="p-2"><input type="text" value="${customLabel}" placeholder="Détail..." class="line-sublabel w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-900 text-xs"></td>
-                <td class="p-2"><input type="number" min="0" value="${debitVal || ''}" oninput="updateFormBalance()" placeholder="0" class="line-debit w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-violet-700 text-xs text-right font-bold"></td>
-                <td class="p-2"><input type="number" min="0" value="${creditVal || ''}" oninput="updateFormBalance()" placeholder="0" class="line-credit w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-teal-700 text-xs text-right font-bold"></td>
-                <td class="p-2 text-center"><button type="button" onclick="removeEntryLine(this)" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash text-xs"></i></button></td>
+                <td class="py-2 px-3">
+                    <select class="line-account w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-900 text-xs font-semibold">
+                        ${buildAccountOptionsHTML(defaultCode)}
+                    </select>
+                </td>
+                <td class="py-2 px-3">
+                    <input type="text" class="line-sublabel w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-900 text-xs" value="${subLabel}" placeholder="Détail ligne...">
+                </td>
+                <td class="py-2 px-3">
+                    <input type="number" min="0" step="1" class="line-debit w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-right text-violet-800 font-bold text-xs" value="${debitVal || ''}" placeholder="0" oninput="updateFormBalance()">
+                </td>
+                <td class="py-2 px-3">
+                    <input type="number" min="0" step="1" class="line-credit w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-right text-teal-800 font-bold text-xs" value="${creditVal || ''}" placeholder="0" oninput="updateFormBalance()">
+                </td>
+                <td class="py-2 px-3 text-center">
+                    <button type="button" onclick="removeEntryLine(this)" title="Supprimer cette ligne" class="text-slate-400 hover:text-rose-600">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </td>
             `;
             tbody.appendChild(tr);
             updateFormBalance();
@@ -2248,7 +2129,7 @@
 
         function deleteJournalPiece(piece) {
             if (!ensureRegisteredBeforeRecording(() => deleteJournalPiece(piece))) return;
-            customConfirm('Supprimer cette pièce ?', `Supprimer l'écriture "${piece}" ?`, () => {
+            customConfirm('Supprimer cette pièce ?', `Supprimer l\'écriture "${piece}" ?`, () => {
                 appState.journal = appState.journal.filter(j => j.piece !== piece);
                 saveState(); refreshAllViews();
             });
@@ -2545,7 +2426,7 @@
                 if (overlay) { overlay.classList.remove('hidden'); overlay.classList.add('flex'); }
                 const lockMsg = document.getElementById('lock-personalized-msg');
                 if (lockMsg && appState.company.name) {
-                    lockMsg.innerHTML = `Entreprise <strong class="text-slate-900">${appState.company.name}</strong> (${appState.company.city || ''}) : vos 2 semaines d'essai gratuit sont écoulées. Pour continuer à utiliser <strong class="text-slate-900">SYSCOHADA Pro</strong>, notifiez la Présidente Fondatrice et validez votre paiement.`;
+                    lockMsg.innerHTML = `Entreprise <strong class="text-slate-900">${appState.company.name}</strong> (${appState.company.city || ''}) : vos 2 semaines d\'essai gratuit sont écoulées. Pour continuer à utiliser <strong class="text-slate-900">SYSCOHADA Pro</strong>, notifiez la Présidente Fondatrice et validez votre paiement.`;
                 }
                 badgeText.textContent = 'Délai Écoulé — Paiement Requis';
             } else {
@@ -2596,7 +2477,7 @@
             const token = btoa(unescape(encodeURIComponent(JSON.stringify({ e: entName, ca, res: ca - charges })))).slice(0, 32);
 
             return `📊 SITUATION FINANCIÈRE EN LIGNE — ${entName}\n` +
-                   `• Chiffre d'Affaires : ${formatFCFA(ca)}\n` +
+                   `• Chiffre d\'Affaires : ${formatFCFA(ca)}\n` +
                    `• Résultat Net : ${formatFCFA(ca - charges)}\n` +
                    `• Stock (CMUP) : ${formatFCFA(stockVal)}\n` +
                    `• Trésorerie : ${formatFCFA(banque + caisse)}\n` +
@@ -2647,9 +2528,12 @@
             compInput.value = appState.company.name || '';
             document.getElementById('setting-niu').value = appState.company.niu || '';
             document.getElementById('license-expiry-date').value = appState.license.expiryDate || '';
-            document.getElementById('license-master-code').value = appState.license.masterCode || '';
+            const oldWrap = document.getElementById('old-master-code-wrapper');
+            const newLbl = document.getElementById('new-master-code-label');
+            if (oldWrap) oldWrap.classList.toggle('hidden', !appState.license.masterCode);
+            if (newLbl) newLbl.textContent = appState.license.masterCode ? 'Nouveau Code Secret *' : 'Créer votre Code Secret Maître *';
             const hintEl = document.getElementById('master-code-status-hint');
-            if (hintEl) hintEl.textContent = appState.license.masterCode ? '✔ Code secret capturé et enregistré dans votre machine.' : 'Saisissez votre propre code secret ci-dessus puis cliquez sur Capturer.';
+            if (hintEl) hintEl.textContent = appState.license.masterCode ? '✔ Code secret actif et masqué. L\'ancien code est exigé pour tout changement.' : 'Aucun code défini. Créez votre code secret ci-dessus.';
             document.getElementById('admin-license-status').textContent = !appState.license.active
                 ? 'Verrouillé par la Présidente Fondatrice'
                 : (appState.license.mode === 'PAID_ACTIVE' ? `Licence Payée (${appState.license.expiryDate})` : `Essai 14j (${appState.license.expiryDate})`);
@@ -2731,5 +2615,172 @@
         else bootApp();
         window.onload = bootApp;
     </script>
+    <!-- =====================================================================
+     SYNCHRONISATION SUPABASE - CÔTÉ ENTREPRISE (Fg.html)
+     ===================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  (function() {
+    const SUPABASE_URL = "https://cadcsjutpbvbvonvppis.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_R8tNJlMD3KB93eVRDrhAkQ_V4O1wlY8";
+    const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    function getCompanyRequestId() {
+      let reqId = localStorage.getItem('syscohada_company_req_id');
+      if (!reqId) {
+        reqId = 'REQ-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        localStorage.setItem('syscohada_company_req_id', reqId);
+      }
+      return reqId;
+    }
+
+    const companyReqId = getCompanyRequestId();
+
+    window.envoyerDemandeValidationSupabase = async function(planDays = 30, paymentRef = '', montant = '') {
+      if (!sbClient) {
+        alert("La bibliothèque Supabase n'a pas pu se charger. Vérifiez votre connexion Internet.");
+        return;
+      }
+
+      try {
+        const companyName = (typeof appState !== 'undefined' && appState.company?.name)
+          ? appState.company.name
+          : (document.getElementById('companyName')?.value || 'Entreprise');
+
+        const phone = (typeof appState !== 'undefined' && appState.company?.phone)
+          ? appState.company.phone
+          : (document.getElementById('companyPhone')?.value || '');
+
+        const city = (typeof appState !== 'undefined' && appState.company?.city)
+          ? appState.company.city
+          : '';
+
+        const { error } = await sbClient
+          .from('validation_requests')
+          .upsert({
+            req_id: companyReqId,
+            company_name: companyName,
+            phone: phone,
+            city: city,
+            plan_days: Number(planDays) || 30,
+            payment_ref: paymentRef || 'Non précisée',
+            montant: String(montant || ''),
+            status: 'PENDING',
+            activation_key: '',
+            reject_reason: null
+          });
+
+        if (error) throw error;
+
+        if (typeof appState !== 'undefined' && appState.license) {
+          appState.license.active = false;
+          appState.license.mode = 'PENDING_MASTER_VALIDATION';
+          appState.license.masterCode = '';
+          if (typeof saveState === 'function') saveState();
+          if (typeof checkLicenseAccess === 'function') checkLicenseAccess();
+        }
+
+        afficherBandeauAttenteEntreprise(companyReqId);
+        if (typeof showToast === 'function') {
+          showToast(`Demande ${companyReqId} envoyée. En attente de validation par la Direction.`, 'warning');
+        }
+      } catch (err) {
+        console.error('Erreur envoi Supabase:', err);
+        alert('Erreur lors de l’envoi vers Supabase : ' + (err.message || err));
+      }
+    };
+
+    async function verifierStatutValidationEntreprise() {
+      if (!sbClient) return;
+      try {
+        const { data, error } = await sbClient
+          .from('validation_requests')
+          .select('*')
+          .eq('req_id', companyReqId)
+          .maybeSingle();
+
+        if (error || !data) return;
+
+        if (data.status === 'PENDING') {
+          afficherBandeauAttenteEntreprise(data.req_id);
+        } else if (data.status === 'REJECTED') {
+          if (typeof appState !== 'undefined' && appState.license) {
+            appState.license.active = false;
+            appState.license.mode = 'REJECTED';
+            if (typeof saveState === 'function') saveState();
+          }
+          afficherBandeauRefusEntreprise(data.req_id, data.reject_reason || 'Paiement non confirmé');
+        } else if (data.status === 'APPROVED') {
+          const alreadyActive = (typeof appState !== 'undefined' && appState.license?.active === true && appState.license?.clientKey === data.activation_key);
+          if (alreadyActive) return;
+
+          const days = Number(data.plan_days) || 30;
+          const expiryDate = data.expiry_date || (() => {
+            const d = new Date();
+            d.setDate(d.getDate() + days);
+            return d.toISOString().slice(0, 10);
+          })();
+
+          if (typeof appState !== 'undefined') {
+            appState.company = appState.company || {};
+            appState.company.registered = true;
+            appState.license = appState.license || {};
+            appState.license.active = true;
+            appState.license.mode = 'PAID_ACTIVE';
+            appState.license.expiryDate = expiryDate;
+            appState.license.clientKey = data.activation_key || '';
+            appState.license.masterCode = '';
+            if (typeof saveState === 'function') saveState();
+            if (typeof refreshAllViews === 'function') refreshAllViews();
+          }
+
+          masquerBandeauAttenteEntreprise();
+          if (typeof showToast === 'function') {
+            showToast(`Compte validé (${days} jours) ! Accès ouvert jusqu'au ${expiryDate}.`, 'success');
+          }
+        }
+      } catch (e) {
+        console.error('Erreur vérification statut:', e);
+      }
+    }
+
+    function afficherBandeauAttenteEntreprise(reqId) {
+      let box = document.getElementById('sb-waiting-overlay');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'sb-waiting-overlay';
+        box.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:2147483647;background:#0f172a;color:#f8fafc;border:2px solid #f59e0b;border-radius:12px;padding:14px 18px;max-width:340px;box-shadow:0 10px 25px rgba(0,0,0,.45);font-family:sans-serif;font-size:13px;';
+        document.body.appendChild(box);
+      }
+      box.innerHTML = `
+        <div style="font-weight:700;color:#fbbf24;margin-bottom:4px;">⏳ En attente de validation</div>
+        <div style="line-height:1.4;color:#e2e8f0;">
+          Votre demande <strong>${reqId}</strong> est en cours de vérification par la Direction.<br>
+          L'accès s'ouvrira automatiquement dès validation.
+        </div>
+      `;
+    }
+
+    function afficherBandeauRefusEntreprise(reqId, reason) {
+      afficherBandeauAttenteEntreprise(reqId);
+      const box = document.getElementById('sb-waiting-overlay');
+      if (box) {
+        box.style.borderColor = '#ef4444';
+        box.innerHTML = `
+          <div style="font-weight:700;color:#f87171;margin-bottom:4px;">❌ Demande non validée (${reqId})</div>
+          <div style="line-height:1.4;color:#e2e8f0;">Motif : ${reason}</div>
+        `;
+      }
+    }
+
+    function masquerBandeauAttenteEntreprise() {
+      const box = document.getElementById('sb-waiting-overlay');
+      if (box) box.remove();
+    }
+
+    verifierStatutValidationEntreprise();
+    setInterval(verifierStatutValidationEntreprise, 5000);
+  })();
+</script>
 </body>
 </html>
